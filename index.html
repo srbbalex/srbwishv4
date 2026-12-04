@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Wishlist-ul Nostru de Crăciun 🎄</title>
+
+  <!-- Meta tag-uri PWA & Instalare pe Telefon (iOS / Android) -->
+  <meta name="theme-color" content="#b91c1c" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Wishlist Crăciun" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="description" content="Lista noastră secretă de dorințe pentru Crăciun" />
+
+  <!-- Iconiță SVG inline pentru ecranul principal al telefonului -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23b91c1c'/%3E%3Cpolygon points='50,14 22,52 36,52 18,78 82,78 64,52 78,52' fill='%2315803d'/%3E%3Crect x='43' y='78' width='14' height='12' fill='%2378350f'/%3E%3Ccircle cx='50' cy='14' r='6' fill='%23facc15'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23b91c1c'/%3E%3Cpolygon points='50,14 22,52 36,52 18,78 82,78 64,52 78,52' fill='%2315803d'/%3E%3Crect x='43' y='78' width='14' height='12' fill='%2378350f'/%3E%3Ccircle cx='50' cy='14' r='6' fill='%23facc15'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonturi Google prietenoase -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-main: #fffbfb;
+      --bg-card: #ffffff;
+      --bg-soft: #fef2f2;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --primary: #b91c1c;
+      --primary-hover: #991b1b;
+      --accent: #15803d;
+      --gold: #d97706;
+      --border-color: #fee2e2;
+      --snow-color: rgba(185, 28, 28, 0.14);
+    }
+
+    /* Tema 1: Crăciun Clasic Roșu & Verde */
+    [data-theme="classic"] {
+      --bg-main: #fff9f9;
+      --bg-card: #ffffff;
+      --bg-soft: #fef2f2;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --primary: #b91c1c;
+      --primary-hover: #991b1b;
+      --accent: #15803d;
+      --gold: #d97706;
+      --border-color: #fecaca;
+      --snow-color: rgba(220, 38, 38, 0.15);
+    }
+
+    /* Tema 2: Noapte de Iarnă & Aur (Dark Mode Elegant) */
+    [data-theme="midnight"] {
+      --bg-main: #0f172a;
+      --bg-card: #1e293b;
+      --bg-soft: #273549;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #eab308;
+      --primary-hover: #ca8a04;
+      --accent: #22c55e;
+      --gold: #facc15;
+      --border-color: #334155;
+      --snow-color: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Tema 3: Zăpadă Albastră / Frosty */
+    [data-theme="frosty"] {
+      --bg-main: #f0f9ff;
+      --bg-card: #ffffff;
+      --bg-soft: #e0f2fe;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --accent: #0d9488;
+      --gold: #f59e0b;
+      --border-color: #bae6fd;
+      --snow-color: rgba(2, 132, 199, 0.18);
+    }
+
+    /* Tema 4: Turtă Dulce Caldă */
+    [data-theme="gingerbread"] {
+      --bg-main: #fdf8f3;
+      --bg-card: #ffffff;
+      --bg-soft: #f5ebe0;
+      --text-main: #3e2723;
+      --text-muted: #795548;
+      --primary: #9a3412;
+      --primary-hover: #7c2d12;
+      --accent: #3f6212;
+      --gold: #d97706;
+      --border-color: #e7d5c3;
+      --snow-color: rgba(154, 52, 18, 0.15);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-festive {
+      font-family: 'Mountains of Christmas', cursive;
+    }
+
+    .theme-card {
+      background-color: var(--bg-card);
+      border-color: var(--border-color);
+    }
+
+    .theme-soft {
+      background-color: var(--bg-soft);
+    }
+
+    .theme-primary-bg {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    [data-theme="midnight"] .theme-primary-bg {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .theme-primary-bg:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .theme-primary-text {
+      color: var(--primary);
+    }
+
+    .theme-border {
+      border-color: var(--border-color);
+    }
+
+    /* Animație subtilă de ninsoare */
+    .snowflake {
+      position: fixed;
+      top: -20px;
+      color: var(--snow-color);
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-20px) rotate(0deg); }
+      100% { transform: translateY(105vh) rotate(360deg); }
+    }
+
+    /* Animații brăduț și cadouri */
+    @keyframes floatGift {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-3px) scale(1.04); }
+    }
+
+    .tree-gift-item {
+      cursor: pointer;
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.2s ease;
+      animation: floatGift 3s ease-in-out infinite;
+    }
+
+    .tree-gift-item:hover {
+      transform: scale(1.22) !important;
+      filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.8));
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .star-twinkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: twinkle 2.2s infinite ease-in-out;
+    }
+
+    /* Ascundere scrollbar orizontal pentru tab-uri */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body data-theme="classic" class="min-h-screen flex flex-col">
+
+  <!-- Container Fulgi de Zăpadă -->
+  <div id="snow-container" aria-hidden="true"></div>
+
+  <!-- Notificare Toast (înlocuiește alert()) -->
+  <div id="toast-box" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300">
+    <div id="toast-content" class="px-5 py-3 rounded-2xl shadow-xl font-medium text-sm flex items-center gap-2.5 bg-gray-900 text-white border border-white/10">
+      <span id="toast-icon">🎄</span>
+      <span id="toast-text">Mesaj</span>
+    </div>
+  </div>
+
+  <!-- HEADER / BARA DE SUS -->
+  <header class="sticky top-0 z-30 backdrop-blur-md border-b theme-border bg-opacity-90" style="background-color: var(--bg-card);">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <!-- Logo & Titlu -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-2xl theme-primary-bg flex items-center justify-center text-xl shadow-sm shrink-0">
+          🎄
+        </div>
+        <div>
+          <h1 class="font-festive text-2xl sm:text-3xl leading-none font-bold theme-primary-text">
+            Wishlist Crăciun
+          </h1>
+          <p id="header-couple-badge" class="text-[11px] sm:text-xs opacity-75 font-medium truncate max-w-[160px] sm:max-w-xs">
+            Lista noastră magică ✨
+          </p>
+        </div>
+      </div>
+
+      <!-- Butoane Acțiuni Dreapta -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Buton Instalare App pe Telefon -->
+        <button onclick="openInstallModal()" title="Instalează ca aplicație pe telefon"
+          class="p-2.5 sm:px-3 sm:py-2 rounded-xl border theme-border theme-soft hover:opacity-90 transition flex items-center gap-1.5 text-xs sm:text-sm font-semibold">
+          <span>📲</span>
+          <span class="hidden sm:inline">Aplicație</span>
+        </button>
+
+        <!-- Buton Selector Teme -->
+        <div class="relative">
+          <button onclick="toggleThemeMenu()" id="theme-btn" title="Schimbă tema de Crăciun"
+            class="p-2.5 sm:px-3 sm:py-2 rounded-xl border theme-border theme-soft hover:opacity-90 transition flex items-center gap-1.5 text-xs sm:text-sm font-semibold">
+            <span>🎨</span>
+            <span class="hidden sm:inline">Temă</span>
+          </button>
+
+          <!-- Dropdown Teme -->
+          <div id="theme-dropdown" class="hidden absolute right-0 mt-2 w-60 rounded-2xl shadow-2xl border theme-border theme-card p-2 z-50">
+            <div class="px-3 py-1.5 text-xs font-bold uppercase tracking-wider opacity-60">Alege atmosfera</div>
+            <button onclick="setTheme('classic')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-black/5 flex items-center justify-between text-sm font-medium">
+              <span>🎅 Crăciun Clasic</span>
+              <span class="w-4 h-4 rounded-full bg-red-600 border border-white shadow"></span>
+            </button>
+            <button onclick="setTheme('midnight')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-black/5 flex items-center justify-between text-sm font-medium">
+              <span>✨ Noapte & Aur</span>
+              <span class="w-4 h-4 rounded-full bg-slate-900 border border-yellow-400 shadow"></span>
+            </button>
+            <button onclick="setTheme('frosty')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-black/5 flex items-center justify-between text-sm font-medium">
+              <span>❄️ Zăpadă Albastră</span>
+              <span class="w-4 h-4 rounded-full bg-sky-500 border border-white shadow"></span>
+            </button>
+            <button onclick="setTheme('gingerbread')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-black/5 flex items-center justify-between text-sm font-medium">
+              <span>🍪 Turtă Dulce</span>
+              <span class="w-4 h-4 rounded-full bg-amber-800 border border-white shadow"></span>
+            </button>
+            <div class="border-t theme-border my-1"></div>
+            <button onclick="toggleSnow()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-black/5 flex items-center justify-between text-xs font-semibold">
+              <span>🌨️ Ninsoare pe ecran</span>
+              <span id="snow-status-label" class="px-2 py-0.5 rounded-full theme-soft">Pornită</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Buton Cont / Ieșire (vizibil când e logat) -->
+        <button id="logout-btn" onclick="handleLogout()" class="hidden p-2.5 rounded-xl border theme-border hover:bg-red-500/10 text-xs sm:text-sm font-semibold" title="Deconectare">
+          🚪
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ECRAN 1: AUTENTIFICARE (REGISTER / LOGIN CUPLU) -->
+  <main id="auth-screen" class="flex-1 flex items-center justify-center p-4 relative z-10">
+    <div class="w-full max-w-md rounded-3xl border theme-border theme-card shadow-xl p-6 sm:p-8">
+      <div class="text-center mb-6">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-3xl theme-soft text-4xl mb-3 shadow-inner">
+          🎁
+        </div>
+        <h2 class="font-festive text-4xl font-bold theme-primary-text">Bun venit în Wishlist!</h2>
+        <p class="text-sm opacity-75 mt-1">
+          Doar pentru voi doi. Creează-ți contul sau intră în spațiul vostru de Crăciun.
+        </p>
+      </div>
+
+      <!-- Tab-uri Login / Register -->
+      <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl theme-soft mb-6">
+        <button id="tab-login" onclick="switchAuthMode('login')" class="py-2.5 rounded-xl text-sm font-bold transition theme-primary-bg shadow-sm">
+          Intră în cont
+        </button>
+        <button id="tab-register" onclick="switchAuthMode('register')" class="py-2.5 rounded-xl text-sm font-bold transition opacity-75 hover:opacity-100">
+          Cont nou
+        </button>
+      </div>
+
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+        <!-- Numele tău (doar la Register) -->
+        <div id="field-name-wrap" class="hidden">
+          <label class="block text-xs font-bold uppercase tracking-wider opacity-75 mb-1.5">Cum te numești?</label>
+          <input type="text" id="auth-name" placeholder="Ex: Alex sau Maria"
+            class="w-full px-4 py-3 rounded-2xl border theme-border bg-transparent focus:outline-none focus:ring-2 focus:ring-red-500/40 text-sm" />
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider opacity-75 mb-1.5">Email</label>
+          <input type="email" id="auth-email" required placeholder="exemplu@email.com"
+            class="w-full px-4 py-3 rounded-2xl border theme-border bg-transparent focus:outline-none focus:ring-2 focus:ring-red-500/40 text-sm" />
+        </div>
+
+        <!-- Parolă -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider opacity-75 mb-1.5">Parolă</label>
+          <input type="password" id="auth-password" required minlength="6" placeholder="Minim 6 caractere"
+            class="w-full px-4 py-3 rounded-2xl border theme-border bg-transparent focus:outline-none focus:ring-2 focus:ring-red-500/40 text-sm" />
+        </div>
+
+        <!-- Codul Cuplului -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-xs font-bold uppercase tracking-wider opacity-75">Codul Vostru Secret de Cuplu</label>
+            <button type="button" onclick="generateCoupleCode()" id="btn-gen-code" class="hidden text-xs font-bold theme-primary-text underline">
+              Generează cod
+            </button>
+          </div>
+          <input type="text" id="auth-couple-code" required placeholder="Ex: CRACIUN2026"
+            class="w-full px-4 py-3 rounded-2xl border theme-border bg-transparent uppercase font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-red-500/40 text-sm" />
+          <p class="text-[11px] opacity-70 mt-1.5 leading-relaxed">
+            💡 Folosiți <strong>același cod</strong> amândoi (tu și iubita ta) ca să vă vedeți automat listele!
+          </p>
+        </div>
+
+        <div id="auth-error" class="hidden p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-600 text-xs font-semibold"></div>
+
+        <button type="submit" id="auth-submit-btn" class="w-full py-3.5 rounded-2xl theme-primary-bg font-bold text-base shadow-lg hover:shadow-xl transition active:scale-[0.99]">
+          Intră în Wishlist 🎄
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- ECRAN 2: APLICAȚIA PRINCIPALĂ WISHLIST -->
+  <main id="app-screen" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 pt-5 pb-28 relative z-10">
+
+    <!-- Bara de Info Cuplu & Comutare Listă (Eu / Partener) -->
+    <section class="rounded-3xl border theme-border theme-card p-4 sm:p-5 shadow-sm mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b theme-border">
+        <div>
+          <span class="text-xs font-semibold opacity-70">Salut, <strong id="current-user-name">...</strong>! 👋</span>
+          <div class="flex items-center gap-2 mt-0.5">
+            <span class="text-xs px-2.5 py-1 rounded-full theme-soft font-bold">
+              Cod cuplu: <span id="display-couple-code" class="tracking-wider">---</span>
+            </span>
+            <button onclick="copyCoupleCode()" class="text-xs font-semibold theme-primary-text hover:underline">
+              Copiază
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div class="text-right">
+            <div class="text-[11px] opacity-70">Total listă selectată</div>
+            <div id="list-total-price" class="text-lg font-extrabold theme-primary-text">0 LEI</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selector Listă: Dorințele Mele vs Dorințele Partenerului -->
+      <div class="grid grid-cols-2 gap-2.5 mt-4">
+        <button id="btn-view-mine" onclick="switchListOwner('mine')"
+          class="py-3 px-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition theme-primary-bg shadow">
+          <span>🎅</span>
+          <span id="label-mine">Dorințele mele</span>
+          <span id="count-mine" class="px-2 py-0.5 text-xs rounded-full bg-black/20 text-white">0</span>
+        </button>
+
+        <button id="btn-view-partner" onclick="switchListOwner('partner')"
+          class="py-3 px-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition theme-soft border theme-border">
+          <span>❤️</span>
+          <span id="label-partner">Dorințele ei/lui</span>
+          <span id="count-partner" class="px-2 py-0.5 text-xs rounded-full bg-black/10">0</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- LAYOUT PRINCIPAL: BRĂDUȚUL INTERACTIV + LISTA DE CADOURI -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- COLOANA STÂNGA (5 col pe PC, sus pe mobil): BRĂDUȚUL DE CRĂCIUN -->
+      <section class="lg:col-span-5 rounded-3xl border theme-border theme-card p-5 shadow-sm flex flex-col items-center text-center">
+        <div class="w-full flex items-center justify-between mb-2">
+          <h3 class="font-festive text-2xl font-bold theme-primary-text">Brăduțul cu Dorințe</h3>
+          <span id="tree-gift-counter" class="text-xs font-bold px-2.5 py-1 rounded-full theme-soft">
+            0 cadouri în brad
+          </span>
+        </div>
+        <p class="text-xs opacity-70 mb-3">
+          Fiecare dorință adăugată pune un cadou nou în brad. Apasă pe un cadou din brad ca să-l vezi!
+        </p>
+
+        <!-- SVG Brăduț de Crăciun -->
+        <div class="w-full max-w-[310px] mx-auto relative select-none">
+          <svg id="christmas-tree-svg" viewBox="0 0 320 370" class="w-full h-auto drop-shadow-md">
+            <!-- Umbră zăpadă jos -->
+            <ellipse cx="160" cy="348" rx="135" ry="16" fill="currentColor" class="opacity-10" />
+
+            <!-- Trunchi brad -->
+            <rect x="142" y="295" width="36" height="48" rx="6" fill="#78350f" />
+            <rect x="148" y="295" width="10" height="48" fill="#92400e" opacity="0.5" />
+
+            <!-- Coroana bradului (3 nivele) -->
+            <!-- Nivel jos -->
+            <path d="M160 155 L42 298 Q160 314 278 298 Z" fill="#15803d" />
+            <path d="M160 155 L42 298 Q100 306 160 306 Z" fill="#166534" opacity="0.45" />
+
+            <!-- Nivel mijloc -->
+            <path d="M160 95 L64 222 Q160 236 256 222 Z" fill="#16a34a" />
+            <path d="M160 95 L64 222 Q112 229 160 229 Z" fill="#15803d" opacity="0.4" />
+
+            <!-- Nivel vârf -->
+            <path d="M160 38 L92 145 Q160 156 228 145 Z" fill="#22c55e" />
+            <path d="M160 38 L92 145 Q126 150 160 150 Z" fill="#16a34a" opacity="0.35" />
+
+            <!-- Ghirlande luminoase decorative -->
+            <path d="M108 135 Q160 155 212 135" fill="none" stroke="#fef08a" stroke-width="2.5" stroke-dasharray="4 6" opacity="0.8" />
+            <path d="M82 205 Q160 232 238 205" fill="none" stroke="#fef08a" stroke-width="2.5" stroke-dasharray="4 6" opacity="0.8" />
+            <path d="M60 280 Q160 310 260 280" fill="none" stroke="#fef08a" stroke-width="2.5" stroke-dasharray="4 6" opacity="0.8" />
+
+            <!-- Steaua din vârf -->
+            <g class="star-twinkle">
+              <polygon points="160,10 167,26 185,28 171,40 175,57 160,48 145,57 149,40 135,28 153,26" fill="#facc15" stroke="#eab308" stroke-width="1.5" />
+            </g>
+
+            <!-- Strat dinamic pentru cadourile / globurile adăugate -->
+            <g id="tree-gifts-layer"></g>
+          </svg>
+        </div>
+
+        <!-- Buton rapid de adăugare cadou (vizibil pe desktop și mobil) -->
+        <button id="btn-add-gift-tree" onclick="openGiftModal()"
+          class="mt-3 w-full py-3 px-5 rounded-2xl theme-primary-bg font-bold text-sm shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
+          <span class="text-lg">➕</span>
+          <span>Adaugă o dorință în brad</span>
+        </button>
+      </section>
+
+      <!-- COLOANA DREAPTA (7 col pe PC): LISTA DE CADOURI -->
+      <section class="lg:col-span-7 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 id="list-heading" class="text-lg sm:text-xl font-bold flex items-center gap-2">
+            <span>🎁</span>
+            <span>Dorințele mele</span>
+          </h2>
+
+          <button id="btn-add-gift-top" onclick="openGiftModal()"
+            class="py-2 px-4 rounded-xl theme-primary-bg text-xs sm:text-sm font-bold shadow-sm flex items-center gap-1.5">
+            <span>+ Adaugă cadou</span>
+          </button>
+        </div>
+
+        <!-- Mesaj informativ surpriză când te uiți la lista partenerului -->
+        <div id="partner-surprise-banner" class="hidden p-3.5 rounded-2xl theme-soft border theme-border text-xs sm:text-sm flex items-start gap-2.5">
+          <span class="text-lg">🤫</span>
+          <div>
+            <strong>Mod Secret Activ:</strong> Dacă bifezi <em>„Îl iau eu!”</em> la un cadou, partenerul tău <strong>NU va vedea</strong> că l-ai rezervat, ca să rămână surpriză de Crăciun!
+          </div>
+        </div>
+
+        <!-- Container Carduri Cadouri -->
+        <div id="gifts-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Cardurile se generează din JS -->
+        </div>
+
+        <!-- Stare goală (când nu sunt cadouri încă) -->
+        <div id="empty-state" class="hidden rounded-3xl border-2 border-dashed theme-border p-8 text-center">
+          <div class="text-5xl mb-3">🎄</div>
+          <h4 class="font-bold text-base mb-1">Niciun cadou pus sub brad încă</h4>
+          <p id="empty-state-desc" class="text-xs opacity-70 mb-4 max-w-xs mx-auto">
+            Apasă pe butonul de mai jos ca să adaugi primul cadou cu poză, preț și link!
+          </p>
+          <button id="btn-empty-add" onclick="openGiftModal()" class="py-2.5 px-5 rounded-2xl theme-primary-bg text-sm font-bold shadow">
+            + Adaugă prima dorință
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- BUTON PLUTITOR PE TELEFON (pentru acces rapid cu o singură mână) -->
+  <button id="mobile-fab" onclick="openGiftModal()"
+    class="hidden md:hidden fixed bottom-5 right-5 z-30 w-14 h-14 rounded-full theme-primary-bg shadow-2xl flex items-center justify-center text-2xl font-bold active:scale-95 transition">
+    +
+  </button>
+
+  <!-- MODAL 1: ADĂUGARE / EDITARE CADOU (Responsive PC & Mobil) -->
+  <div id="gift-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-lg rounded-t-3xl sm:rounded-3xl theme-card border theme-border shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+      <!-- Header Modal -->
+      <div class="px-5 py-4 border-b theme-border flex items-center justify-between">
+        <h3 id="gift-modal-title" class="font-bold text-lg flex items-center gap-2">
+          <span>🎁</span>
+          <span>Adaugă un cadou dorit</span>
+        </h3>
+        <button onclick="closeGiftModal()" class="w-9 h-9 rounded-full theme-soft flex items-center justify-center font-bold text-sm">
+          ✕
+        </button>
+      </div>
+
+      <!-- Corp Formular Scrollabil -->
+      <form id="gift-form" onsubmit="handleGiftSave(event)" class="p-5 overflow-y-auto space-y-4">
+        <input type="hidden" id="gift-id" />
+
+        <!-- Titlu Cadou -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider opacity-75 mb-1">Ce îți dorești? *</label>
+          <input type="text" id="gift-title" required placeholder="Ex: Pulover de Crăciun, Căști wireless, Parfum..."
+            class="w-full px-4 py-3 rounded-2xl border theme-border bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-red-500/40" />
+        </div>
+
+        <!-- Poză Cadou (Upload din telefon/PC SAU Link) -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider opacity-75 mb-1.5">Poză cadou (opțional)</label>
+          <div class="grid grid-cols-2 gap-2 mb-2">
+            <label class="cursor-pointer py-2.5 px-3 rounded-xl border theme-border theme-soft text-xs font-bold flex items-center justify-center gap-1.5 hover:opacity-90 text-center">
+              <span>📸 Încarcă poză</span>
+              <input type="file" id="gift-image-file" accept="image/*" onchange="handleImageUpload(event)" class="hidden" />
+            </label>
+            <button type="button" onclick="toggleImageUrlInput()"
+              class="py-2.5 px-3 rounded-xl border theme-border text-xs font-bold flex items-center justify-center gap-1.5 hover:opacity-90">
+              <span>🔗 Lipește link poză</span>
+            </button>
+          </div>
+
+          <input type="url" id="gift-image-url" oninput="previewImageUrl(this.value)" placeholder="https://... (link direct către imagine)"
+            class="hidden w-full px-3.5 py-2.5 rounded-xl border theme-border bg-transparent text-xs mb-2" />
+
+          <!-- Previzualizare poză -->
+          <div id="image-preview-wrap" class="hidden relative rounded-2xl overflow-hidden border theme-border h-40 bg-black/5">
+            <img id="image-preview" src="" alt="Previzualizare cadou" class="w-full h-full object-contain" />
+            <button type="button" onclick="clearGiftImage()"
+              class="absolute top-2 right-2 bg-black/70 text-white text-xs px-2.5 py-1 rounded-full font-semibold">
+              Șterge poza
+            </button>
+          </div>
+        </div>
+
+        <!-- Preț & Prioritate -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider opacity-75 mb-1">Preț estimativ (LEI)</label>
+            <input type="number" id="gift-price" min="0" step="1" placeholder="Ex: 250"
+              class="w-full px-4 py-3 rounded-2xl border theme-border bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-red-500/40" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider opacity-75 mb-1">Cât de mult îl vrei?</label>
+            <select id="gift-priority"
+              class="w-full px-3 py-3 rounded-2xl border theme-border theme-card text-sm focus:outline-none">
+              <option value="high">⭐⭐⭐ Îl ador!</option>
+              <option value="medium" selected>⭐⭐ Mi-ar plăcea</option>
+              <option value="low">⭐ Opțional / Mică atenție</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Link către magazin/produs -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider opacity-75 mb-1">Link către produs (opțional)</label>
+          <input type="url" id="gift-link" placeholder="https://www.emag.ro/..."
+            class="w-full px-4 py-3 rounded-2xl border theme-border bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-red-500/40" />
+        </div>
+
+        <!-- Detalii suplimentare (mărime, culoare, etc.) -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider opacity-75 mb-1">Detalii (mărime, culoare, model)</label>
+          <textarea id="gift-details" rows="2" placeholder="Ex: Mărimea M, culoarea roșie sau bej..."
+            class="w-full px-4 py-2.5 rounded-2xl border theme-border bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-red-500/40"></textarea>
+        </div>
+
+        <!-- Butoane Salvare -->
+        <div class="pt-2 flex gap-2">
+          <button type="button" onclick="closeGiftModal()" class="flex-1 py-3 rounded-2xl border theme-border font-bold text-sm">
+            Anulează
+          </button>
+          <button type="submit" id="gift-save-btn" class="flex-1 py-3 rounded-2xl theme-primary-bg font-bold text-sm shadow-lg">
+            Salvează în brad 🎄
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: DETALII CADOU (când dai click pe cadoul din brad sau pe card) -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl theme-card border theme-border shadow-2xl overflow-hidden">
+      <div id="detail-image-box" class="hidden h-56 bg-black/5 relative">
+        <img id="detail-image" src="" alt="Cadou" class="w-full h-full object-contain" />
+      </div>
+      <div class="p-6">
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <span id="detail-priority-badge" class="text-xs font-bold px-2.5 py-1 rounded-full theme-soft">⭐⭐ Mi-ar plăcea</span>
+          <button onclick="closeDetailModal()" class="w-8 h-8 rounded-full theme-soft flex items-center justify-center font-bold text-xs">✕</button>
+        </div>
+
+        <h3 id="detail-title" class="text-xl font-bold mb-1">Titlu cadou</h3>
+        <div id="detail-price" class="text-lg font-extrabold theme-primary-text mb-3">0 LEI</div>
+
+        <p id="detail-notes" class="text-sm opacity-80 whitespace-pre-line mb-5 bg-black/5 p-3 rounded-2xl"></p>
+
+        <div class="flex flex-col gap-2.5">
+          <a id="detail-link-btn" href="#" target="_blank" rel="noopener noreferrer"
+            class="hidden w-full py-3 rounded-2xl theme-primary-bg font-bold text-sm text-center shadow">
+            🔗 Deschide link-ul produsului
+          </a>
+          <button onclick="closeDetailModal()" class="w-full py-2.5 rounded-2xl border theme-border font-semibold text-sm">
+            Închide
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: GHID INSTALARE PE TELEFON (PWA) -->
+  <div id="install-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl theme-card border theme-border shadow-2xl p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-bold text-lg flex items-center gap-2">
+          <span>📲</span>
+          <span>Salvează ca aplicație pe telefon</span>
+        </h3>
+        <button onclick="closeInstallModal()" class="w-8 h-8 rounded-full theme-soft flex items-center justify-center font-bold text-xs">✕</button>
+      </div>
+
+      <p class="text-xs opacity-80 mb-4 leading-relaxed">
+        Poți adăuga acest site direct pe ecranul principal al telefonului vostru, exact ca o aplicație normală (fără bară de browser):
+      </p>
+
+      <!-- Buton instalare nativă Android/Chrome dacă e disponibil -->
+      <button id="native-install-btn" onclick="triggerNativeInstall()"
+        class="hidden w-full mb-4 py-3 rounded-2xl theme-primary-bg font-bold text-sm shadow-lg">
+        ⬇️ Instalează Aplicația Acum
+      </button>
+
+      <div class="space-y-3 text-xs">
+        <div class="p-3.5 rounded-2xl theme-soft border theme-border">
+          <div class="font-bold text-sm mb-1">🍎 Pe iPhone (Safari):</div>
+          <ol class="list-decimal list-inside space-y-1 opacity-85">
+            <li>Apasă pe butonul <strong>Share (Partajare)</strong> din bara de jos (pătratul cu săgeată în sus).</li>
+            <li>Derulează în jos și alege <strong>„Add to Home Screen”</strong> (Adaugă la ecranul principal).</li>
+            <li>Apasă <strong>Add</strong> în dreapta sus.</li>
+          </ol>
+        </div>
+
+        <div class="p-3.5 rounded-2xl theme-soft border theme-border">
+          <div class="font-bold text-sm mb-1">🤖 Pe Android (Chrome):</div>
+          <ol class="list-decimal list-inside space-y-1 opacity-85">
+            <li>Apasă pe cele <strong>3 puncte (⋮)</strong> din dreapta sus.</li>
+            <li>Selectează <strong>„Instalează aplicația”</strong> sau <strong>„Adaugă pe ecranul de pornire”</strong>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <button onclick="closeInstallModal()" class="mt-5 w-full py-3 rounded-2xl border theme-border font-bold text-sm">
+        Am înțeles 🎄
+      </button>
+    </div>
+  </div>
+
+  <!-- SCRIPT PRINCIPAL: PWA MANIFEST DINAMIC + FIREBASE + LOGICĂ APLICAȚIE -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signInWithCustomToken,
+      signInAnonymously,
+      onAuthStateChanged,
+      signOut,
+      updateProfile
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      getDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      collection
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+    // ==========================================
+    // 1. CONFIGURARE PWA MANIFEST DINAMIC (1 FIȘIER)
+    // ==========================================
+    const manifestObj = {
+      name: "Wishlist-ul Nostru de Crăciun",
+      short_name: "Wishlist 🎄",
+      start_url: ".",
+      display: "standalone",
+      background_color: "#fff9f9",
+      theme_color: "#b91c1c",
+      icons: [
+        {
+          src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%23b91c1c'/%3E%3Cpolygon points='256,70 112,266 184,266 92,400 420,400 328,266 400,266' fill='%2315803d'/%3E%3Crect x='220' y='400' width='72' height='62' fill='%2378350f'/%3E%3Ccircle cx='256' cy='70' r='30' fill='%23facc15'/%3E%3C/svg%3E",
+          sizes: "512x512",
+          type: "image/svg+xml"
+        }
+      ]
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
+    const manifestLink = document.createElement('link');
+    manifestLink.rel = 'manifest';
+    manifestLink.href = URL.createObjectURL(manifestBlob);
+    document.head.appendChild(manifestLink);
+
+    // Capturare eveniment instalare nativă pe Android/Desktop
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const btn = document.getElementById('native-install-btn');
+      if (btn) btn.classList.remove('hidden');
+    });
+
+    window.triggerNativeInstall = async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('native-install-btn').classList.add('hidden');
+    };
+
+    // ==========================================
+    // 2. INIȚIALIZARE FIREBASE (MEDIUL CURENT SAU HOST EXTERN)
+    // ==========================================
+    // NOTĂ PENTRU HOST GRATUIT (Netlify / Vercel / Firebase):
+    // Dacă îl pui pe un host extern propriu, înlocuiește obiectul fallbackConfig cu datele proiectului tău gratuit din console.firebase.google.com
+     const fallbackConfig = {
+      apiKey: "AIzaSyB0tNanRq85zbcCbOwN1TjfsxZi-dXhGbU",
+      authDomain: "wishlist-5d353.firebaseapp.com",
+      projectId: "wishlist-5d353",
+      storageBucket: "wishlist-5d353.firebasestorage.app",
+      messagingSenderId: "64394079556",
+      appId: "1:64394079556:web:0edd1d724a0fa56a21fb11"
+    };
+
+    const firebaseConfig = typeof __firebase_config !== 'undefined'
+      ? JSON.parse(__firebase_config)
+      : fallbackConfig;
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'christmas-couple-wishlist';
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // ==========================================
+    // 3. STAREA APLICAȚIEI
+    // ==========================================
+    let currentUser = null;
+    let userProfile = null; // { uid, name, email, coupleCode }
+    let partnerProfile = null;
+    let allCoupleGifts = [];
+    let currentListOwner = 'mine'; // 'mine' | 'partner'
+    let authMode = 'login'; // 'login' | 'register'
+    let currentImageBase64 = '';
+    let unsubscribeGifts = null;
+    let unsubscribeMembers = null;
+    let snowEnabled = true;
+
+    // ==========================================
+    // 4. GESTIONARE AUTENTIFICARE (REGISTER & LOGIN)
+    // ==========================================
+    window.switchAuthMode = (mode) => {
+      authMode = mode;
+      const isRegister = mode === 'register';
+      document.getElementById('field-name-wrap').classList.toggle('hidden', !isRegister);
+      document.getElementById('btn-gen-code').classList.toggle('hidden', !isRegister);
+      document.getElementById('auth-name').required = isRegister;
+
+      document.getElementById('tab-login').className = !isRegister
+        ? 'py-2.5 rounded-xl text-sm font-bold transition theme-primary-bg shadow-sm'
+        : 'py-2.5 rounded-xl text-sm font-bold transition opacity-75 hover:opacity-100';
+
+      document.getElementById('tab-register').className = isRegister
+        ? 'py-2.5 rounded-xl text-sm font-bold transition theme-primary-bg shadow-sm'
+        : 'py-2.5 rounded-xl text-sm font-bold transition opacity-75 hover:opacity-100';
+
+      document.getElementById('auth-submit-btn').textContent = isRegister
+        ? 'Creează contul și intră 🎁'
+        : 'Intră în Wishlist 🎄';
+      document.getElementById('auth-error').classList.add('hidden');
+    };
+
+    window.generateCoupleCode = () => {
+      const words = ['CRACIUN', 'IARNA', 'RENI', 'FULG', 'STEA', 'CADOU'];
+      const word = words[Math.floor(Math.random() * words.length)];
+      const num = Math.floor(100 + Math.random() * 900);
+      document.getElementById('auth-couple-code').value = `${word}${num}`;
+    };
+
+    window.handleAuthSubmit = async (e) => {
+      e.preventDefault();
+      const errorBox = document.getElementById('auth-error');
+      const submitBtn = document.getElementById('auth-submit-btn');
+      errorBox.classList.add('hidden');
+
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+      const coupleCode = document.getElementById('auth-couple-code').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const nameInput = document.getElementById('auth-name').value.trim();
+
+      if (coupleCode.length < 3) {
+        errorBox.textContent = 'Codul de cuplu trebuie să aibă minim 3 litere sau cifre.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Se conectează... ❄️';
+
+      try {
+        let userCred;
+        if (authMode === 'register') {
+          userCred = await createUserWithEmailAndPassword(auth, email, password);
+          const displayName = nameInput || email.split('@')[0];
+          await updateProfile(userCred.user, { displayName });
+
+          // Salvăm profilul utilizatorului în Firestore (respectând calea strictă public/data)
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'wishlist_users', userCred.user.uid), {
+            uid: userCred.user.uid,
+            name: displayName,
+            email: email,
+            coupleCode: coupleCode,
+            updatedAt: Date.now()
+          });
+        } else {
+          userCred = await signInWithEmailAndPassword(auth, email, password);
+          // Actualizăm codul de cuplu dacă s-a logat cu unul
+          const userRef = doc(db, 'artifacts', appId, 'public', 'data', 'wishlist_users', userCred.user.uid);
+          const snap = await getDoc(userRef);
+          const existingName = snap.exists() ? snap.data().name : (userCred.user.displayName || email.split('@')[0]);
+          await setDoc(userRef, {
+            uid: userCred.user.uid,
+            name: existingName,
+            email: email,
+            coupleCode: coupleCode,
+            updatedAt: Date.now()
+          }, { merge: true });
+        }
+        showToast('Bine ai venit în Wishlist! 🎄');
+      } catch (err) {
+        let msg = 'A apărut o eroare la autentificare.';
+        if (err.code === 'auth/email-already-in-use') msg = 'Acest email are deja un cont. Apasă pe „Intră în cont”.';
+        else if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') msg = 'Email sau parolă incorectă.';
+        else if (err.code === 'auth/weak-password') msg = 'Parola trebuie să aibă cel puțin 6 caractere.';
+        else if (err.code === 'auth/operation-not-allowed') {
+          // Fallback dacă Email/Password nu e activat încă pe proiectul demo
+          msg = 'Autentificarea Email/Parolă nu este activată în consola proiectului. Activează Email/Password în Firebase Auth.';
+        }
+        errorBox.textContent = msg;
+        errorBox.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        switchAuthMode(authMode);
+      }
+    };
+
+    window.handleLogout = async () => {
+      if (unsubscribeGifts) unsubscribeGifts();
+      if (unsubscribeMembers) unsubscribeMembers();
+      await signOut(auth);
+      showToast('Te-ai deconectat. Pe curând! 👋');
+    };
+
+    // Monitorizare stare autentificare
+    onAuthStateChanged(auth, async (user) => {
+      if (user && !user.isAnonymous) {
+        currentUser = user;
+        await loadUserAndStartSync(user);
+      } else {
+        currentUser = null;
+        userProfile = null;
+        document.getElementById('auth-screen').classList.remove('hidden');
+        document.getElementById('app-screen').classList.add('hidden');
+        document.getElementById('logout-btn').classList.add('hidden');
+        document.getElementById('mobile-fab').classList.add('hidden');
+      }
+    });
+
+    async function loadUserAndStartSync(user) {
+      const userRef = doc(db, 'artifacts', appId, 'public', 'data', 'wishlist_users', user.uid);
+      const snap = await getDoc(userRef);
+
+      if (!snap.exists()) {
+        // Dacă nu are profil salvat încă, rămâne pe ecranul de auth să introducă codul
+        return;
+      }
+
+      userProfile = snap.data();
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('app-screen').classList.remove('hidden');
+      document.getElementById('logout-btn').classList.remove('hidden');
+      document.getElementById('mobile-fab').classList.remove('hidden');
+
+      document.getElementById('current-user-name').textContent = userProfile.name;
+      document.getElementById('display-couple-code').textContent = userProfile.coupleCode;
+      document.getElementById('label-mine').textContent = `Dorințele mele (${userProfile.name})`;
+
+      startRealtimeListeners();
+    }
+
+    // ==========================================
+    // 5. SINCRONIZARE ÎN TIMP REAL (CUPLU & CADOURI)
+    // ==========================================
+    function startRealtimeListeners() {
+      if (!userProfile) return;
+      if (unsubscribeMembers) unsubscribeMembers();
+      if (unsubscribeGifts) unsubscribeGifts();
+
+      // 1. Ascultăm membrii cuplului (fără query-uri compuse, filtrăm în JS conform regulilor)
+      const usersCol = collection(db, 'artifacts', appId, 'public', 'data', 'wishlist_users');
+      unsubscribeMembers = onSnapshot(usersCol, (snapshot) => {
+        const members = [];
+        snapshot.forEach(d => {
+          const data = d.data();
+          if (data.coupleCode === userProfile.coupleCode) {
+            members.push(data);
+          }
+        });
+
+        partnerProfile = members.find(m => m.uid !== userProfile.uid) || null;
+        const partnerLabel = partnerProfile
+          ? `Dorințele lui ${partnerProfile.name}`
+          : 'Dorințele partenerului';
+        document.getElementById('label-partner').textContent = partnerLabel;
+
+        document.getElementById('header-couple-badge').textContent = partnerProfile
+          ? `${userProfile.name} ❤️ ${partnerProfile.name}`
+          : `${userProfile.name} • Cod: ${userProfile.coupleCode}`;
+
+        renderApp();
+      }, (err) => {
+        console.error('Eroare sincronizare membri:', err);
+      });
+
+      // 2. Ascultăm cadourile cuplului
+      const giftsCol = collection(db, 'artifacts', appId, 'public', 'data', 'wishlist_gifts');
+      unsubscribeGifts = onSnapshot(giftsCol, (snapshot) => {
+        const items = [];
+        snapshot.forEach(d => {
+          const data = d.data();
+          if (data.coupleCode === userProfile.coupleCode) {
+            items.push({ id: d.id, ...data });
+          }
+        });
+        // Sortare în memorie după data adăugării
+        items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        allCoupleGifts = items;
+        renderApp();
+      }, (err) => {
+        console.error('Eroare sincronizare cadouri:', err);
+      });
+    }
+
+    // ==========================================
+    // 6. RANDARE INTERFAȚĂ & BRĂDUȚ INTERACTIV
+    // ==========================================
+    window.switchListOwner = (owner) => {
+      currentListOwner = owner;
+      renderApp();
+    };
+
+    function renderApp() {
+      if (!userProfile) return;
+
+      const myGifts = allCoupleGifts.filter(g => g.ownerId === userProfile.uid);
+      const partnerGifts = allCoupleGifts.filter(g => g.ownerId !== userProfile.uid);
+
+      document.getElementById('count-mine').textContent = myGifts.length;
+      document.getElementById('count-partner').textContent = partnerGifts.length;
+
+      const isMine = currentListOwner === 'mine';
+      const activeGifts = isMine ? myGifts : partnerGifts;
+
+      // Stil tab-uri Eu / Partener
+      document.getElementById('btn-view-mine').className = isMine
+        ? 'py-3 px-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition theme-primary-bg shadow'
+        : 'py-3 px-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition theme-soft border theme-border opacity-80';
+
+      document.getElementById('btn-view-partner').className = !isMine
+        ? 'py-3 px-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition theme-primary-bg shadow'
+        : 'py-3 px-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition theme-soft border theme-border opacity-80';
+
+      // Titlu listă și butoane adăugare
+      const partnerName = partnerProfile ? partnerProfile.name : 'partenerului';
+      document.getElementById('list-heading').innerHTML = isMine
+        ? `<span>🎁</span><span>Dorințele mele</span>`
+        : `<span>❤️</span><span>Dorințele lui ${escapeHtml(partnerName)}</span>`;
+
+      document.getElementById('btn-add-gift-top').classList.toggle('hidden', !isMine);
+      document.getElementById('btn-add-gift-tree').classList.toggle('hidden', !isMine);
+      document.getElementById('mobile-fab').classList.toggle('hidden', !isMine);
+      document.getElementById('partner-surprise-banner').classList.toggle('hidden', isMine);
+
+      // Calcul total preț
+      const totalLei = activeGifts.reduce((sum, item) => sum + (Number(item.price) || 0), 0);
+      document.getElementById('list-total-price').textContent = `${totalLei.toLocaleString('ro-RO')} LEI`;
+
+      // Randare Brăduț cu cadouri
+      renderTreeGifts(activeGifts);
+
+      // Randare Carduri
+      const grid = document.getElementById('gifts-grid');
+      const emptyState = document.getElementById('empty-state');
+
+      if (activeGifts.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        document.getElementById('btn-empty-add').classList.toggle('hidden', !isMine);
+        document.getElementById('empty-state-desc').textContent = isMine
+          ? 'Apasă pe butonul de mai jos ca să adaugi primul cadou cu poză, preț și link!'
+          : `${partnerName} nu a adăugat încă dorințe în listă.`;
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = activeGifts.map(gift => createGiftCardHtml(gift, isMine)).join('');
+    }
+
+    function createGiftCardHtml(gift, isMine) {
+      const priorityMap = {
+        high: '⭐⭐⭐ Îl ador',
+        medium: '⭐⭐ Mi-ar plăcea',
+        low: '⭐ Opțional'
+      };
+      const priorityText = priorityMap[gift.priority] || '⭐⭐ Mi-ar plăcea';
+      const priceText = gift.price ? `${Number(gift.price).toLocaleString('ro-RO')} LEI` : 'Preț nespecificat';
+      const isReservedByMe = gift.reservedBy === userProfile.uid;
+
+      return `
+        <article class="rounded-3xl border theme-border theme-card overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between ${isReservedByMe ? 'ring-2 ring-emerald-500' : ''}">
+          <div>
+            <!-- Imagine sau banner drăguț -->
+            <div onclick="openDetailModal('${gift.id}')" class="cursor-pointer relative h-44 theme-soft flex items-center justify-center overflow-hidden">
+              ${gift.image
+                ? `<img src="${gift.image}" alt="${escapeHtml(gift.title)}" class="w-full h-full object-cover hover:scale-105 transition duration-300" />`
+                : `<div class="text-5xl">🎁</div>`
+              }
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-black/65 text-white backdrop-blur-sm">
+                ${priorityText}
+              </span>
+              ${!isMine && isReservedByMe
+                ? `<span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-600 text-white shadow">✅ Îl iei tu</span>`
+                : ''
+              }
+            </div>
+
+            <div class="p-4">
+              <div class="flex items-start justify-between gap-2 mb-1">
+                <h4 onclick="openDetailModal('${gift.id}')" class="cursor-pointer font-bold text-base leading-snug hover:underline">
+                  ${escapeHtml(gift.title)}
+                </h4>
+              </div>
+
+              <div class="text-sm font-extrabold theme-primary-text mb-2">${priceText}</div>
+
+              ${gift.details
+                ? `<p class="text-xs opacity-75 line-clamp-2 mb-3">${escapeHtml(gift.details)}</p>`
+                : ''
+              }
+            </div>
+          </div>
+
+          <!-- Acțiuni jos pe card -->
+          <div class="px-4 pb-4 pt-1 flex flex-wrap items-center gap-2">
+            ${gift.link
+              ? `<a href="${escapeHtml(gift.link)}" target="_blank" rel="noopener noreferrer"
+                  class="flex-1 py-2 px-3 rounded-xl theme-soft border theme-border text-xs font-bold text-center hover:opacity-80 transition">
+                  🔗 Vezi produsul
+                </a>`
+              : `<button onclick="openDetailModal('${gift.id}')"
+                  class="flex-1 py-2 px-3 rounded-xl theme-soft border theme-border text-xs font-bold text-center hover:opacity-80 transition">
+                  👁️ Detalii
+                </button>`
+            }
+
+            ${isMine
+              ? `
+                <button onclick="openGiftModal('${gift.id}')" title="Editează"
+                  class="p-2 rounded-xl border theme-border hover:bg-black/5 text-xs font-bold">
+                  ✏️
+                </button>
+                <button onclick="deleteGift('${gift.id}')" title="Șterge"
+                  class="p-2 rounded-xl border theme-border hover:bg-red-500/10 text-red-600 text-xs font-bold">
+                  🗑️
+                </button>
+              `
+              : `
+                <button onclick="toggleReserveGift('${gift.id}')"
+                  class="py-2 px-3 rounded-xl text-xs font-bold transition ${isReservedByMe
+                    ? 'bg-emerald-600 text-white shadow'
+                    : 'theme-primary-bg shadow-sm'}">
+                  ${isReservedByMe ? '✅ Rezervat de tine' : '🤫 Îl iau eu!'}
+                </button>
+              `
+            }
+          </div>
+        </article>
+      `;
+    }
+
+    // Randare cadouri pe și sub Brăduțul SVG
+    function renderTreeGifts(gifts) {
+      const layer = document.getElementById('tree-gifts-layer');
+      document.getElementById('tree-gift-counter').textContent = `${gifts.length} ${gifts.length === 1 ? 'cadou' : 'cadouri'} în brad`;
+
+      // Poziții predefinite frumoase în brad și sub brad
+      const slots = [
+        // Sub brad (cutii de cadouri)
+        { x: 95, y: 318, type: 'box' },
+        { x: 205, y: 320, type: 'box' },
+        { x: 65, y: 326, type: 'box' },
+        { x: 238, y: 326, type: 'box' },
+        // Pe crengile bradului (ornamente cadou)
+        { x: 130, y: 265, type: 'ornament' },
+        { x: 185, y: 260, type: 'ornament' },
+        { x: 105, y: 245, type: 'ornament' },
+        { x: 215, y: 248, type: 'ornament' },
+        { x: 158, y: 225, type: 'ornament' },
+        { x: 122, y: 195, type: 'ornament' },
+        { x: 192, y: 190, type: 'ornament' },
+        { x: 155, y: 165, type: 'ornament' },
+        { x: 135, y: 125, type: 'ornament' },
+        { x: 182, y: 120, type: 'ornament' },
+        { x: 160, y: 92, type: 'ornament' }
+      ];
+
+      const palette = [
+        { box: '#ef4444', ribbon: '#facc15' },
+        { box: '#3b82f6', ribbon: '#ffffff' },
+        { box: '#f59e0b', ribbon: '#b91c1c' },
+        { box: '#ec4899', ribbon: '#fef08a' },
+        { box: '#8b5cf6', ribbon: '#fde047' },
+        { box: '#14b8a6', ribbon: '#ffffff' }
+      ];
+
+      layer.innerHTML = gifts.map((gift, index) => {
+        const slot = slots[index % slots.length];
+        const offsetX = index >= slots.length ? ((index % 3) - 1) * 14 : 0;
+        const offsetY = index >= slots.length ? -8 : 0;
+        const x = slot.x + offsetX;
+        const y = slot.y + offsetY;
+        const color = palette[index % palette.length];
+        const delay = (index * 0.25).toFixed(2);
+
+        if (slot.type === 'box') {
+          return `
+            <g class="tree-gift-item" style="animation-delay: ${delay}s" onclick="openDetailModal('${gift.id}')">
+              <title>${escapeHtml(gift.title)}</title>
+              <rect x="${x}" y="${y}" width="26" height="22" rx="4" fill="${color.box}" stroke="#ffffff" stroke-width="1.2" />
+              <rect x="${x + 10.5}" y="${y}" width="5" height="22" fill="${color.ribbon}" />
+              <rect x="${x}" y="${y + 8.5}" width="26" height="5" fill="${color.ribbon}" />
+              <circle cx="${x + 10}" cy="${y - 2}" r="3.5" fill="none" stroke="${color.ribbon}" stroke-width="2" />
+              <circle cx="${x + 16}" cy="${y - 2}" r="3.5" fill="none" stroke="${color.ribbon}" stroke-width="2" />
+            </g>
+          `;
+        } else {
+          return `
+            <g class="tree-gift-item" style="animation-delay: ${delay}s" onclick="openDetailModal('${gift.id}')">
+              <title>${escapeHtml(gift.title)}</title>
+              <line x1="${x}" y1="${y - 12}" x2="${x}" y2="${y - 6}" stroke="#fef08a" stroke-width="1.5" />
+              <circle cx="${x}" cy="${y + 4}" r="11" fill="${color.box}" stroke="#ffffff" stroke-width="1.5" />
+              <path d="M${x - 8} ${y + 4} Q${x} ${y + 9} ${x + 8} ${y + 4}" fill="none" stroke="${color.ribbon}" stroke-width="2" />
+              <circle cx="${x - 3}" cy="${y}" r="2" fill="#ffffff" opacity="0.6" />
+            </g>
+          `;
+        }
+      }).join('');
+    }
+
+    // ==========================================
+    // 7. ADĂUGARE, EDITARE, REZERVARE & ȘTERGERE CADOU
+    // ==========================================
+    window.openGiftModal = (giftId = null) => {
+      const form = document.getElementById('gift-form');
+      form.reset();
+      currentImageBase64 = '';
+      document.getElementById('gift-id').value = '';
+      document.getElementById('image-preview-wrap').classList.add('hidden');
+      document.getElementById('gift-image-url').classList.add('hidden');
+
+      if (giftId) {
+        const gift = allCoupleGifts.find(g => g.id === giftId);
+        if (!gift) return;
+        document.getElementById('gift-modal-title').innerHTML = `<span>✏️</span><span>Editează cadoul</span>`;
+        document.getElementById('gift-id').value = gift.id;
+        document.getElementById('gift-title').value = gift.title || '';
+        document.getElementById('gift-price').value = gift.price || '';
+        document.getElementById('gift-priority').value = gift.priority || 'medium';
+        document.getElementById('gift-link').value = gift.link || '';
+        document.getElementById('gift-details').value = gift.details || '';
+
+        if (gift.image) {
+          currentImageBase64 = gift.image;
+          document.getElementById('image-preview').src = gift.image;
+          document.getElementById('image-preview-wrap').classList.remove('hidden');
+        }
+      } else {
+        document.getElementById('gift-modal-title').innerHTML = `<span>🎁</span><span>Adaugă un cadou dorit</span>`;
+      }
+
+      document.getElementById('gift-modal').classList.remove('hidden');
+    };
+
+    window.closeGiftModal = () => {
+      document.getElementById('gift-modal').classList.add('hidden');
+    };
+
+    window.toggleImageUrlInput = () => {
+      const input = document.getElementById('gift-image-url');
+      input.classList.toggle('hidden');
+      if (!input.classList.contains('hidden')) input.focus();
+    };
+
+    window.previewImageUrl = (url) => {
+      const trimmed = url.trim();
+      if (trimmed.startsWith('http')) {
+        currentImageBase64 = trimmed;
+        document.getElementById('image-preview').src = trimmed;
+        document.getElementById('image-preview-wrap').classList.remove('hidden');
+      }
+    };
+
+    // Comprimare automată poză încărcată din telefon/PC pentru salvare rapidă
+    window.handleImageUpload = (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxDim = 600; // Dimensiune optimă mobil & Firestore
+          let width = img.width;
+          let height = img.height;
+
+          if (width > height && width > maxDim) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          } else if (height > maxDim) {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          currentImageBase64 = canvas.toDataURL('image/jpeg', 0.75);
+          document.getElementById('image-preview').src = currentImageBase64;
+          document.getElementById('image-preview-wrap').classList.remove('hidden');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.clearGiftImage = () => {
+      currentImageBase64 = '';
+      document.getElementById('gift-image-file').value = '';
+      document.getElementById('gift-image-url').value = '';
+      document.getElementById('image-preview-wrap').classList.add('hidden');
+    };
+
+    window.handleGiftSave = async (e) => {
+      e.preventDefault();
+      if (!userProfile) return;
+
+      const saveBtn = document.getElementById('gift-save-btn');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Se salvează... 🎄';
+
+      const id = document.getElementById('gift-id').value;
+      const payload = {
+        coupleCode: userProfile.coupleCode,
+        ownerId: userProfile.uid,
+        ownerName: userProfile.name,
+        title: document.getElementById('gift-title').value.trim(),
+        price: Number(document.getElementById('gift-price').value) || 0,
+        priority: document.getElementById('gift-priority').value,
+        link: document.getElementById('gift-link').value.trim(),
+        details: document.getElementById('gift-details').value.trim(),
+        image: currentImageBase64 || ''
+      };
+
+      try {
+        if (id) {
+          await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'wishlist_gifts', id), payload);
+          showToast('Cadoul a fost actualizat! ✨');
+        } else {
+          payload.createdAt = Date.now();
+          payload.reservedBy = null;
+          await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'wishlist_gifts'), payload);
+          showToast('Cadoul a fost pus în brad! 🎁');
+        }
+        closeGiftModal();
+      } catch (err) {
+        console.error(err);
+        showToast('Nu s-a putut salva cadoul. Încearcă o poză mai mică.');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Salvează în brad 🎄';
+      }
+    };
+
+    window.deleteGift = async (giftId) => {
+      try {
+        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'wishlist_gifts', giftId));
+        showToast('Cadoul a fost scos din listă.');
+      } catch (err) {
+        console.error(err);
+        showToast('Eroare la ștergere.');
+      }
+    };
+
+    window.toggleReserveGift = async (giftId) => {
+      const gift = allCoupleGifts.find(g => g.id === giftId);
+      if (!gift || !userProfile) return;
+
+      const newReserved = gift.reservedBy === userProfile.uid ? null : userProfile.uid;
+      try {
+        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'wishlist_gifts', giftId), {
+          reservedBy: newReserved
+        });
+        showToast(newReserved ? 'Ai rezervat cadoul în secret! 🤫🎁' : 'Ai anulat rezervarea.');
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    // Modal detalii cadou (click pe brăduț sau card)
+    window.openDetailModal = (giftId) => {
+      const gift = allCoupleGifts.find(g => g.id === giftId);
+      if (!gift) return;
+
+      const priorityMap = {
+        high: '⭐⭐⭐ Îl ador!',
+        medium: '⭐⭐ Mi-ar plăcea',
+        low: '⭐ Opțional'
+      };
+
+      document.getElementById('detail-priority-badge').textContent = priorityMap[gift.priority] || '⭐⭐ Mi-ar plăcea';
+      document.getElementById('detail-title').textContent = gift.title;
+      document.getElementById('detail-price').textContent = gift.price
+        ? `${Number(gift.price).toLocaleString('ro-RO')} LEI`
+        : 'Preț nespecificat';
+
+      const notesEl = document.getElementById('detail-notes');
+      if (gift.details) {
+        notesEl.textContent = gift.details;
+        notesEl.classList.remove('hidden');
+      } else {
+        notesEl.classList.add('hidden');
+      }
+
+      const imgBox = document.getElementById('detail-image-box');
+      if (gift.image) {
+        document.getElementById('detail-image').src = gift.image;
+        imgBox.classList.remove('hidden');
+      } else {
+        imgBox.classList.add('hidden');
+      }
+
+      const linkBtn = document.getElementById('detail-link-btn');
+      if (gift.link) {
+        linkBtn.href = gift.link;
+        linkBtn.classList.remove('hidden');
+      } else {
+        linkBtn.classList.add('hidden');
+      }
+
+      document.getElementById('detail-modal').classList.remove('hidden');
+    };
+
+    window.closeDetailModal = () => {
+      document.getElementById('detail-modal').classList.add('hidden');
+    };
+
+    // ==========================================
+    // 8. TEME DE CRĂCIUN, NINSOARE & UTILS
+    // ==========================================
+    window.toggleThemeMenu = () => {
+      document.getElementById('theme-dropdown').classList.toggle('hidden');
+    };
+
+    window.setTheme = (themeName) => {
+      document.body.setAttribute('data-theme', themeName);
+      document.getElementById('theme-dropdown').classList.add('hidden');
+      const themeColors = {
+        classic: '#b91c1c',
+        midnight: '#0f172a',
+        frosty: '#0284c7',
+        gingerbread: '#9a3412'
+      };
+      document.getElementById('meta-theme-color').setAttribute('content', themeColors[themeName] || '#b91c1c');
+    };
+
+    // Închide dropdown-ul de teme când apeși în afară
+    document.addEventListener('click', (e) => {
+      const dropdown = document.getElementById('theme-dropdown');
+      const btn = document.getElementById('theme-btn');
+      if (dropdown && !dropdown.contains(e.target) && !btn.contains(e.target)) {
+        dropdown.classList.add('hidden');
+      }
+    });
+
+    function createSnowflakes() {
+      const container = document.getElementById('snow-container');
+      container.innerHTML = '';
+      if (!snowEnabled) return;
+
+      const flakes = ['❄', '❅', '❆', '•'];
+      for (let i = 0; i < 22; i++) {
+        const span = document.createElement('span');
+        span.className = 'snowflake';
+        span.textContent = flakes[i % flakes.length];
+        span.style.left = `${Math.random() * 100}vw`;
+        span.style.fontSize = `${10 + Math.random() * 14}px`;
+        span.style.animationDuration = `${7 + Math.random() * 10}s`;
+        span.style.animationDelay = `${Math.random() * 6}s`;
+        container.appendChild(span);
+      }
+    }
+
+    window.toggleSnow = () => {
+      snowEnabled = !snowEnabled;
+      document.getElementById('snow-status-label').textContent = snowEnabled ? 'Pornită' : 'Oprită';
+      createSnowflakes();
+    };
+
+    window.openInstallModal = () => document.getElementById('install-modal').classList.remove('hidden');
+    window.closeInstallModal = () => document.getElementById('install-modal').classList.add('hidden');
+
+    window.copyCoupleCode = () => {
+      if (!userProfile) return;
+      navigator.clipboard?.writeText(userProfile.coupleCode);
+      showToast(`Codul „${userProfile.coupleCode}” a fost copiat!`);
+    };
+
+    function showToast(message) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-text').textContent = message;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Pornire ninsoare la încărcare
+    createSnowflakes();
+  </script>
+</body>
+</html>
